@@ -61,7 +61,7 @@ your hydrogens (e.g. if you have a ligand crystal structure from the PDB and
 are confident in its protonation state), but keep in mind that because of Amber naming conventions for
 hydrogens in proteins, in most cases you really do want the _protein's_
 hydrogens to be removed before processing. In that case you can strip out the
-protein hydrogens before beginning with OpenBabel, and pass the prepared
+protein hydrogens before beginning with OpenBabel or the `pdb4amber` program provided with Amber, and pass the prepared
 protein with ligand structures containing the desired hydrogens to
 `prepareamber.py` with the `-noh` option. 
 
