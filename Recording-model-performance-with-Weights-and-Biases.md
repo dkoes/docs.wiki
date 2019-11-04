@@ -29,6 +29,6 @@ pymol.cmd.delete("all") # clears pymol session
 wandb.log({"structure": wandb.Object3D(pdb_path.replace("pdb", "gltf"))})
 
 ```
-![](https://dl.boxcloud.com/api/2.0/internal_files/551664294982/versions/584751386182/representations/png_paged_2048x2048/content/1.png?access_token=1!5yGT5ayfXJZVNPjZL8cjrjXOSRGwbKZGPs8WLhK8h5cXtPT71iiY5FF9Ns4R5I8a2FcGo91FSqGyTRzPbEHWmq7_p9DPVNydJrtJuK7SLryKccCDnNJf9QiLn3__Y7FpbuEOyhgGYqegG2AtIs_MrMjTTNJNO8WEgwk4Wvm5F1cxcFw2hLHxDkKPnu5zngHVI_SieVTPK9fP3PbnzPIPzZvsV5E8_9i2ky0f_xY9pwwhW3Adm7W5PkelAtdrIG3tRS2UqrY18upAyOSNHukoSAs6C0q7bvBz9ir6euNkCDMXz61jEajt1KMy7rHoGTlbSOkf8bG3EYgCF9AlSESqWwss0mjG_GIYuGjuCtUtJajKUTT0shMvKU3Va-r5kp7F8_q9vYgXQBYcIkCw3szBpbXZ4EgtVuvr0VVjgIUefT4WIIDYbgpqgjHvDWZ0dDNyvxUYoMkge-mtnqJrOj_xv32byGyFlwr6c4I1JY5kYdXXgDXiOj_PGbex88S9OVwaa-YWxiq6KQN0-ru0RnTjni5vTD93neeNW3tL56P-iO72va_m4WVrUZpOYGxALf8ptw..&box_client_name=box-content-preview&box_client_version=2.23.0)
+![](https://pitt.box.com/shared/static/g1ge11dcod6vny7epcryqqhxgalhxqyb.png)
 
  
