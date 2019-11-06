@@ -67,7 +67,7 @@ protein with ligand structures containing the desired hydrogens to
 
 ## Troubleshooting prepareamber.py<a name="troubleshoot"></a>
 1. [ImportError: Check that obabel is on your path](#obabel)
-2. [ImportError: Check that AMBER binaries are on your path](#amber)
+2. [ImportError: Check that AMBER binaries are on your path](#amberbin)
 3. [ImportError: Check match\_atomname (one of the antechamber-related
    AmberTools packages) has been built \- starting with AmberTools18 it is not
    built by default, but can be built manually from
@@ -78,7 +78,7 @@ protein with ligand structures containing the desired hydrogens to
 Find the `obabel` install location. If you cannot find it, [install it](https://openbabel.org/docs/dev/Installation/install.html).
 Then add the directory it's in to your PATH if it isn't there already. [(Back)](#troubleshoot)
 
-### ImportError: Check that AMBER binaries are on your path<a name="amber"></a>
+### ImportError: Check that AMBER binaries are on your path<a name="amberbin"></a>
 Find the AMBER install location. On the cluster, look in `/usr/local`, and on a
 group-owned workstation, try `/home/dkoes/build`. Set `AMBERHOME=/path/to/amber`, `source $AMBERHOME/amber.sh`, and `echo "source $AMBERHOME/amber.sh" >> ~/.bashrc`. Confirm that `which pmemd.cuda` returns the executable in `$AMBERHOME/bin`. [(Back)](#troubleshoot)
 
