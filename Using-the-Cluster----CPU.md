@@ -18,7 +18,7 @@ There are many available that can be viewed with `sinfo`. We will mainly be usin
 
 `dmz_8`  8 cores per node. Tends to be the slower of the CPUs available
 
-`any_cpu`  Job will be scheduled on any available cpu (including nodes in group queues), please limit to 24 hours.
+`any_cpu`  Job will be scheduled on any available cpu (including nodes in group queues).  Jobs might get preempted.
 
 ## Array Jobs
 
