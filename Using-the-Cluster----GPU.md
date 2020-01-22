@@ -1,23 +1,27 @@
 **Department Documentation:** https://www.csb.pitt.edu/using-the-cluster/
 
 ## Launch an interactive session
-`qsub -I -q any_gpu -l nodes=1:ppn=1:gpus=1,walltime=1:00:00`
+`srun  --gres=gpu:1  --pty  -p dept_gpu   /bin/bash -i`
 
-Change any flag such as `-q`, `nodes`, `walltime`, etc. as needed.
+This will request one GPU from the dept_gpu queue.
+
+## Launch a batch job
+
+You should only use interactive jobs for debugging in testing.  For actually running time consuming jobs you should launch a batch job as a bash script.
+
+`sbatch --gres=gpu:1 1 -p dept_gpu myscript.slurm`
+
+Additional configuration can be done by setting special variables within the slurm script (see below and the department cluster documentation for examples).
 
 ## Queues 
 
 `dept_gpu` All departmental GPU nodes.  Anyone can use.  About half of these nodes I bought, but I was taught to share as a child so they are in the departmental queue.
 
-`dept_gpu_8GB`  Since all dept_gpu nodes now have 8GB of RAM (on the GPU), this is a higher priority version of dept_gpu.  
-
-`dept_gpu_12GB`  Only nodes with >= 11GB of GPU RAM
-
 `any_gpu`  Job will be scheduled on any available GPU (including nodes in group queues), but has a time limit of 24 hours.
 
-### Node Properties
+### Node Features
 
-The following aren't queues, but node properties that are added to the resource request line (e.g. ` -l nodes=1:ppn=1:gpus=1:gtx1080Ti`)
+The following aren't queues, but node features that can be specified as constraints, even using boolean operators (e.g. ` -C "C6&M12"`)
 
 `C5`: Compute capability >= 5.0 (probably want this if running deep learning jobs on any_gpu)
 
@@ -29,33 +33,42 @@ The following aren't queues, but node properties that are added to the resource 
 
 ## Resource Requests
 
-You can specify a specific node.  Make sure that node is in the queue you are submitting to.
+You can specify a specific node.  Make sure that node is in the queue you are submitting to.  If you specify a list of nodes your job will be allocated to all of them (not just one of them - so don't do this).
 
-`-l nodes=n155.dcb.private.net:ppn=1:gpus=1`
+`-w n154`
 
-If you job requires a lot of memory, you should request a memory reservation.  This prevents it from being scheduled on a node without enough memory and getting killed by the out of memory (oom) killer.  If you job uses more than the requested amount of memory, it will get killed (even if there is enough memory available on the machine), so be conservative in your estimate of how much is needed.
+You can also exclude hosts:
 
-`-l nodes=1:ppn=1:gpus=1,mem=32G`
+`-x n079,n072`
+
+If your job requires a lot of memory, you should request a memory reservation.  This prevents it from being scheduled on a node without enough memory and getting killed by the out of memory (oom) killer.  If you job uses more than the requested amount of memory, it will get killed (even if there is enough memory available on the machine), so be conservative in your estimate of how much is needed.
+
+`--mem 4G`
 
 ## Array Jobs
 
-Array jobs launch many jobs using the same run script, changing only the PBS_ARRAYID variable.  These are good ways to launch large numbers of jobs without overburdening the queue system.  You might use this to run three replicates of an MD simulation using the same run script. It also supports an easy pattern from running many commands listed in a text file (one per a line): 
+Array jobs launch many jobs using the same script, changing only the SLURM_ARRAY_TASK_ID variable.  These are good ways to launch large numbers of jobs without overburdening the queue system.  You might use this to run three replicates of an MD simulation using the same run script. It also supports an easy pattern from running many commands listed in a text file (one per a line): 
 
 ### PBS Script
 ```
 #!/bin/bash
-#PBS -N example_array
-#PBS -j oe
-#PBS -l nodes=1:ppn=4:gpus=1
-#PBS -l walltime=14:00:00:00
-#PBS -q dept_gpu_12GB
-#PBS -m abe
-#PBS -M your_email@pitt.edu
-cd $PBS_O_WORKDIR
-cmd=`sed -n "${PBS_ARRAYID}p" your_cmds.txt`
+#SBATCH --job I_forgot_to_name_my_job 
+#SBATCH --partition=dept_gpu
+#SBATCH --nodes=1
+#SBATCH --gres=gpu:1
+#SBATCH -C C5
+
+echo Running on `hostname`
+echo workdir $SLURM_SUBMIT_DIR
+echo ld_library_path $LD_LIBRARY_PATH
+
+cd $SLURM_SUBMIT_DIR
+
+module load cuda/10.1
+cmd=`sed -n "${SLURM_ARRAY_TASK_ID}p" cmds`
 eval $cmd
-exit
 ```
+
 ### Command file, `your_cmds.txt`:
 One command per line. Line numbers are 1-indexed.
 ```
@@ -66,29 +79,85 @@ python train.py 2 --do-stuff
 
 ### Launch jobs 1-24 of an array job script
 
-`qsub -t 1-24 your_array_job_script.pbs`
+`sbatch -a 1-24 your_array_job_script.slurm`
+
+Can specify individual jobs
+`sbatch -a 12,14 your_array_job_script.slurm`
+
+### MD Simulation script
+
+```
+#!/bin/bash
+
+#SBATCH --job I_forgot_to_name_my_jobs
+#SBATCH --nodes=1
+#SBATCH --partition=dept_gpu
+#SBATCH -G 1
+
+
+echo Running on `hostname`
+echo workdir $PBS_O_WORKDIR
+echo ld_library_path $LD_LIBRARY_PATH
+
+cd $SLURM_SUBMIT_DIR
+
+#scratch drive folder to work in
+SCRDIR=/scr/${SLURM_JOB_ID}
+
+module load amber/18
+
+#if the scratch drive doesn't exist (it shouldn't) make it.
+if [[ ! -e $SCRDIR ]]; then
+        mkdir $SCRDIR
+fi
+
+chmod +rX $SCRDIR
+
+echo scratch drive ${SCRDIR}
+
+cp $SLURM_SUBMIT_DIR/*.in ${SCRDIR}
+cp $SLURM_SUBMIT_DIR/*.prmtop ${SCRDIR}
+cp $SLURM_SUBMIT_DIR/*_md2.rst ${SCRDIR}
+cp $SLURM_SUBMIT_DIR/*.inpcrd ${SCRDIR}
+cp $SLURM_SUBMIT_DIR/dist.RST ${SCRDIR}
+
+cd ${SCRDIR}
+
+
+#setup to copy files back to working dir on exit
+trap "mv *md3.nc $SLURM_SUBMIT_DIR" EXIT
+
+#run the MD, default to name of directory
+i=${SLURM_SUBMIT_DIR##*/}
+pmemd.cuda -O -i ${i}_md3.in -o $SLURM_SUBMIT_DIR/${i}_md3.out -p ${i}.prmtop -c ${i}_md2.rst -r ${i}_md3.rst -x ${i}_md3.nc -inf $SLURM_SUBMIT_DIR/mdinfo  
+
+```
 
 ## Checking job status
 ```
-alias q='qstat -t  -n -1'
+alias q='squeue -o "%10i %11P %12j %8u %2t %10M %9l %3D %R"'
+alias qd='squeue -u dkoes -o "%10i %11P %12j %8u %2t %10M %9l %3D %R"'
+alias qg='squeue "%10i %11P %12j %8u %2t %10M %9l %3D %R" -p dept_gpu'
 ```
-`-t` shows array jobs as individual jobs, `-n` shows the host name of the node, `-1` puts everything on one line
 
-`-u USERNAME` shows only jobs from a certain user
+These are my aliases to get nicely formatted and filtered queue info. `q` shows all the jobs in the `q`,
+`qd` shows only mine, and `qg` shows only the GPU jobs.
+
 
 ```
-/net/pulsar/home/koes/dkoes/git/scripts/gpus.py
+
+/net/pulsar/home/koes/dkoes/git/scripts/slurm_gpus.py
 ```
-Shows per-GPU status.  Can limit output to a provided queue (e.g. `gpus.py dept_gpu`)
+Shows per-GPU status.  Can limit output to a provided queue (e.g. `slurm_gpus.py dept_gpu`)
 
 ## Checking output
-Upon completion anything printed to stdout/stderr should be copied into a file `<jobname>.o<queue id>` or `<jobname>.e<queue id>`.  This is the first place to look for errors when jobs end abruptly.
+Upon completion anything printed to stdout/stderr should be copied into a file `slurm-<jobid>.out`.  This is the first place to look for errors when jobs end abruptly.
 
 ## Running Caffe
 
 You will need to setup your local environment:
 ```
-export LD_LIBRARY_PATH=/net/pulsar/home/koes/dkoes/local/lib:/usr/lib64:/usr/lib/x86_64-linux-gnu:/usr/local/cuda-10.0/lib64:/usr/lib
-export PYTHONPATH=/net/pulsar/home/koes/dkoes/local/python
-export PATH=$PATH:/net/pulsar/home/koes/dkoes/git/gninascripts:/net/pulsar/home/koes/dkoes/local/bin
+module load cuda/10.1
+export PYTHONPATH=$PYTHONPATH:/net/pulsar/home/koes/dkoes/local/lib/python3.6/site-packages
+export LD_LIBRARY_PATH=/net/pulsar/home/koes/dkoes/local/lib:$LD_LIBRARY_PATH
 ```
