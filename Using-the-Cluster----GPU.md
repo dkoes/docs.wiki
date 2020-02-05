@@ -49,7 +49,7 @@ If your job requires a lot of memory, you should request a memory reservation.  
 
 Array jobs launch many jobs using the same script, changing only the SLURM_ARRAY_TASK_ID variable.  These are good ways to launch large numbers of jobs without overburdening the queue system.  You might use this to run three replicates of an MD simulation using the same run script. It also supports an easy pattern from running many commands listed in a text file (one per a line): 
 
-### PBS Script
+### SLURM Script
 ```
 #!/bin/bash
 #SBATCH --job I_forgot_to_name_my_job 
@@ -64,7 +64,15 @@ echo ld_library_path $LD_LIBRARY_PATH
 
 cd $SLURM_SUBMIT_DIR
 
+#the following sets up your environment for running caffe/gnina
+export PATH=/net/pulsar/home/koes/dkoes/local/bin:$PATH
+export LD_LIBRARY_PATH=/net/pulsar/home/koes/dkoes/local/lib
+export PYTHONPATH=/net/pulsar/home/koes/dkoes/local/python
+
 module load cuda/10.1
+
+#if necessary make a scr drive and copy files to it
+
 cmd=`sed -n "${SLURM_ARRAY_TASK_ID}p" cmds`
 eval $cmd
 ```
