@@ -9,7 +9,7 @@ This will request one GPU from the dept_gpu queue.
 
 You should only use interactive jobs for debugging in testing.  For actually running time consuming jobs you should launch a batch job as a bash script.
 
-`sbatch --gres=gpu:1 1 -p dept_gpu myscript.slurm`
+`sbatch --gres=gpu:1 -p dept_gpu myscript.slurm`
 
 Additional configuration can be done by setting special variables within the slurm script (see below and the department cluster documentation for examples).
 
