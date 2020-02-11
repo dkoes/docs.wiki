@@ -143,9 +143,11 @@ pmemd.cuda -O -i ${i}_md3.in -o $SLURM_SUBMIT_DIR/${i}_md3.out -p ${i}.prmtop -c
 
 ## Checking job status
 ```
-alias q='squeue -o "%10i %11P %12j %8u %2t %10M %9l %3D %R"'
-alias qd='squeue -u dkoes -o "%10i %11P %12j %8u %2t %10M %9l %3D %R"'
-alias qg='squeue "%10i %11P %12j %8u %2t %10M %9l %3D %R" -p dept_gpu'
+alias q='squeue -o "%10i %11P %12j %8u %2t %10M %9l %3D %3C %R"'
+alias qd='squeue -u dkoes -o "%10i %11P %12j %8u %2t %10M %9l %3D %3C %R"'
+alias qg='squeue -o "%10i %11P %12j %8u %2t %10M %9l %3D %3C %R" -p dept_gpu,any_gpu'
+alias g='~dkoes/git/scripts/slurm_gpus.py'
+alias gd='~dkoes/git/scripts/slurm_gpus.py dept_gpu'
 ```
 
 These are my aliases to get nicely formatted and filtered queue info. `q` shows all the jobs in the `q`,
