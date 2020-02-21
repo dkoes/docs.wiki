@@ -24,7 +24,7 @@ There are many available that can be viewed with `sinfo`. We will mainly be usin
 
 Array jobs launch many jobs using the same run script, changing only the SLURM_ARRAY_TASK_ID variable.  These are good ways to launch large numbers of jobs without overburdening the queue system.  You might use this to run multiple docking jobs. It also supports an easy pattern from running many commands listed in a text file (one per a line): 
 
-### PBS Script
+### Slurm Script
 ```
 #!/bin/bash
 #SBATCH -J example_array
