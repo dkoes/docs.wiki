@@ -12,7 +12,8 @@
 * `~` - home
 #### `cp <src> <dst>` -- copy files
 * `-r` copy a directory recursively
-#### `scp <src> <hostname>:<dst>` -- secure cp; copy files to remote hostname
+#### `scp <srcfile> <userid>@<hostname>:<dst>` -- secure cp; copy files *to* remote hostname
+#### `scp <userid>@<hostname>:<srcfilepath> <dst> ` -- secure cp; copy files *from* remote hostname
 * `-r` copy recursively, needed to copy directories
 #### `mv <src> <dst>` -- move files
 #### `mkdir <dir>` -- create a new directory
