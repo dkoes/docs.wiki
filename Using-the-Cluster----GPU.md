@@ -100,7 +100,7 @@ Can specify individual jobs
 #SBATCH --job I_forgot_to_name_my_jobs
 #SBATCH --nodes=1
 #SBATCH --partition=dept_gpu
-#SBATCH -G 1
+#SBATCH --gres:gpu=1
 
 
 echo Running on `hostname`
