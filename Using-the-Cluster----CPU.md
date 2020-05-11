@@ -31,8 +31,7 @@ Array jobs launch many jobs using the same run script, changing only the SLURM_A
 #!/bin/bash
 #SBATCH -J example_array
 #SBATCH -t 14-00:00:00
-#SBATCH --partition=dept_64
-#SBATCH --ntasks=1
+#SBATCH --partition=dept_cpu
 #SBATCH --cpus-per-task=1
 
 cmd=`sed -n "${SLURM_ARRAY_TASK_ID}p" your_cmds.txt`
