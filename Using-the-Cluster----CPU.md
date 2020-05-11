@@ -1,10 +1,12 @@
 **Department Documentation:** https://www.csb.pitt.edu/using-the-cluster/  We will be focusing on the slurm details
 
 ## Connecting to the Head Node
-`ssh username@slurm.csb.pitt.edu`
+`ssh username@cluster.csb.pitt.edu`
+
+You will need to be the Pitt network or connected to the VPN with the CompBio role.
 
 ## Launch an interactive session
-`salloc -p bahar_12 srun --pty /bin/bash -i`
+`srun --pty -p dept_cpu /bin/bash -i`
 
 Change any flag as needed.
 
@@ -12,13 +14,13 @@ Change any flag as needed.
 
 There are many available that can be viewed with `sinfo`. We will mainly be using dept resources
 
-`dept_64`  64 cores per node, tends to be the first place to submit things
+`dept_cpu`  for non-GPU jobs
 
-`dept_24`  24 cores per node, tends to be the secondary place to submit things
+`big_memory`  node has 1TB of memory, only use if you actually need that much memory
 
-`dmz_8`  8 cores per node. Tends to be the slower of the CPUs available
+`any_cpu`  Job will be scheduled on any available cpu (including nodes in group queues and gpu queue).  Jobs can be preempted (killed if another jobs needs the resource).  Use when you have a ton of little jobs (or larger jobs that save checkpoints).
 
-`any_cpu`  Job will be scheduled on any available cpu (including nodes in group queues).  Jobs might get preempted.
+`any_gpu`  Job will be scheduled on any available GPU node (including nodes in group queues).  Jobs can be preempted.  Use when you have a ton of little jobs (or larger jobs that save checkpoints).
 
 ## Array Jobs
 
