@@ -69,11 +69,11 @@ export PATH=/net/pulsar/home/koes/dkoes/local/bin:$PATH
 export LD_LIBRARY_PATH=/net/pulsar/home/koes/dkoes/local/lib
 export PYTHONPATH=/net/pulsar/home/koes/dkoes/local/python
 
-module load cuda/10.1
+module load cuda/10.2
 
 #if necessary make a scr drive and copy files to it
 
-cmd=`sed -n "${SLURM_ARRAY_TASK_ID}p" cmds`
+cmd=`sed -n "${SLURM_ARRAY_TASK_ID}p" your_cmds.txt`
 eval $cmd
 ```
 
