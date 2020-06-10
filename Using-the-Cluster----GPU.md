@@ -80,8 +80,8 @@ eval $cmd
 ### Command file, `your_cmds.txt`:
 One command per line. Line numbers are 1-indexed.
 ```
-python train.py 1 --do-stuff
-python train.py 2 --do-stuff
+python train.py --do-stuff
+python train.py --do-stuff
 ...
 ```
 
