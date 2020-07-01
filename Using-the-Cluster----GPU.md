@@ -92,6 +92,14 @@ python train.py --do-stuff
 Can specify individual jobs
 `sbatch -a 12,14 your_array_job_script.slurm`
 
+A modifier can be added to limit the number of array jobs run at once. This is done through the use of the `%` symbol.
+
+To limit the number of running array jobs to a maximum of 5
+`sbatch -a 1-24%5 your_array_job_script.slurm`
+
+Can retroactively add a modifier to a running slurm array job
+`scontrol update ArrayTaskThrottle=<new_array_job_limit> JobId=<array_job_id>`
+
 ### MD Simulation script
 
 ```
