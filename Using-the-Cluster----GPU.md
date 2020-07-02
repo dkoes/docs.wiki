@@ -23,10 +23,6 @@ Additional configuration can be done by setting special variables within the slu
 
 The following aren't queues, but node features that can be specified as constraints, even using boolean operators (e.g. ` -C "C6&M12"`)
 
-`C5`: Compute capability >= 5.0 (probably want this if running deep learning jobs on any_gpu)
-
-`C6`: Compute capability >= 6.0
-
 `M12`: GPU memory >=12 GB (excludes 11GB cards)
 
 `gtx1080Ti`, `Volta`, `TitanV`, etc: Specific class of video card.
@@ -56,7 +52,6 @@ Array jobs launch many jobs using the same script, changing only the SLURM_ARRAY
 #SBATCH --partition=dept_gpu
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:1
-#SBATCH -C C5
 
 echo Running on `hostname`
 echo workdir $SLURM_SUBMIT_DIR
