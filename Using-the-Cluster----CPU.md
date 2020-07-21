@@ -57,7 +57,7 @@ python train.py 2 --do-stuff
 
 `sbatch --array 1-1000%24 your_array_job_script.slurm`
 
-### Adjusting array job
+### Updating the maximum number of running jobs from an array
 If you have already submitted an array job, and need to change the `%` modifier:
 
 `scontrol update ArrayTaskThrottle=<my % limit> JobId=<my array id>`
