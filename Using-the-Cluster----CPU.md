@@ -8,13 +8,13 @@ You will need to be the Pitt network or connected to the VPN with the CompBio ro
 ## Cluster Etiquette
 When running on the cluster, remember that this is a SHARED resource. As such, you don't want to be hogging the queue.
 
-This is typically accomplished by using a `%` modifier on job arrays, which sets the maximum number of jobs from said array that can be running on the cluster. Typical restrictions are 100-200 for CPU jobs.
+This is typically accomplished by using a `%` modifier on job arrays, which sets the maximum number of jobs from said array that can be running on the cluster. Typical restrictions are 100-200 for CPU jobs (there are a lot of cores available, and CPU jobs are typically not intensive).
 
 If you have already submitted an array job, and need to change the `%` modifier:
 
 `scontrol update ArrayTaskThrottle=<my % limit> JobId=<my array id>`
 
-Another snag concerns network load. As an example lots of `rsync` commands for large files will bog down the server (there is only so much bandwidth afterall). 
+Another snag concerns network load. As an example lots of `rsync` commands for large files will bog down the server (there is only so much bandwidth afterall). Try not to have more than 20 jobs rsyncing large files. 
 
 ## Launch an interactive session
 `srun --pty -p dept_cpu /bin/bash -i`
