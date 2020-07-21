@@ -1,5 +1,16 @@
 **Department Documentation:** https://www.csb.pitt.edu/using-the-cluster/
 
+## Cluster Etiquette
+When running on the cluster, remember that this is a SHARED resource. As such, you don't want to be hogging the queue.
+
+This is typically accomplished by using a `%` modifier on job arrays, which sets the maximum number of jobs from said array that can be running on the cluster. Typical restrictions are 20 for GPU jobs.
+
+If you have already submitted an array job, and need to change the `%` modifier:
+
+`scontrol update ArrayTaskThrottle=<my % limit> JobId=<my array id>`
+
+Another snag concerns network load. As an example lots of `rsync` commands for large files will bog down the server (there is only so much bandwidth afterall). Try not to have more than 20 jobs rsyncing large files. 
+
 ## Launch an interactive session
 `srun  --gres=gpu:1  --pty  -p dept_gpu   /bin/bash -i`
 
@@ -80,20 +91,12 @@ python train.py --do-stuff
 ...
 ```
 
-### Launch jobs 1-24 of an array job script
+### Launch jobs 1-24 while only letting a maximum of 5 run at a time of an array job script
 
-`sbatch -a 1-24 your_array_job_script.slurm`
+`sbatch -a 1-24%5 your_array_job_script.slurm`
 
 Can specify individual jobs
 `sbatch -a 12,14 your_array_job_script.slurm`
-
-A modifier can be added to limit the number of array jobs run at once. This is done through the use of the `%` symbol.
-
-To limit the number of running array jobs to a maximum of 5
-`sbatch -a 1-24%5 your_array_job_script.slurm`
-
-Can retroactively add a modifier to a running slurm array job
-`scontrol update ArrayTaskThrottle=<new_array_job_limit> JobId=<array_job_id>`
 
 ### MD Simulation script
 
