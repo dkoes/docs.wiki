@@ -5,6 +5,17 @@
 
 You will need to be the Pitt network or connected to the VPN with the CompBio role.
 
+## Cluster Etiquette
+When running on the cluster, remember that this is a SHARED resource. As such, you don't want to be hogging the queue.
+
+This is typically accomplished by using a `%` modifier on job arrays, which sets the maximum number of jobs from said array that can be running on the cluster. Typical restrictions are 100-200 for CPU jobs.
+
+If you have already submitted an array job, and need to change the `%` modifier:
+
+`scontrol update ArrayTaskThrottle=<my % limit> JobId=<my array id>`
+
+Another snag concerns network load. As an example lots of `rsync` commands for large files will bog down the server (there is only so much bandwidth afterall). 
+
 ## Launch an interactive session
 `srun --pty -p dept_cpu /bin/bash -i`
 
@@ -46,11 +57,10 @@ python train.py 2 --do-stuff
 ...
 ```
 
-### Launch jobs 1-24 of an array job script
+### Launch jobs 1-1000 of an array job script, while only letting 24 run at a time
 
-`sbatch --array 1-24 your_array_job_script.slurm`
+`sbatch --array 1-1000%24 your_array_job_script.slurm`
 
-Note: Job arrays can only be in range [1-1000].
 ## Checking job status
 ```
 squeue -u USERNAME
