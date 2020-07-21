@@ -5,10 +5,6 @@ When running on the cluster, remember that this is a SHARED resource. As such, y
 
 This is typically accomplished by using a `%` modifier on job arrays, which sets the maximum number of jobs from said array that can be running on the cluster. Typical restrictions are 20 for GPU jobs.
 
-If you have already submitted an array job, and need to change the `%` modifier:
-
-`scontrol update ArrayTaskThrottle=<my % limit> JobId=<my array id>`
-
 Another snag concerns network load. As an example lots of `rsync` commands for large files will bog down the server (there is only so much bandwidth afterall). Try not to have more than 20 jobs rsyncing large files. 
 
 ## Launch an interactive session
@@ -97,6 +93,9 @@ python train.py --do-stuff
 
 Can specify individual jobs
 `sbatch -a 12,14 your_array_job_script.slurm`
+
+### Updating the maximum number of running jobs from an array
+`scontrol update ArrayTaskThrottle=<my % limit> JobId=<my array id>`
 
 ### MD Simulation script
 
