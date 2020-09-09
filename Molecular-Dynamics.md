@@ -130,4 +130,6 @@ with Gaussian (available on the cluster) may be required.
 [(Back)](#troubleshoot)
 
 # Running on the Cluster
+
+Full production simulations (md3) should be run on the cluster.
 See https://github.com/dkoes/docs/wiki/Using-the-Cluster----GPU
