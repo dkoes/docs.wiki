@@ -99,6 +99,8 @@ Can specify individual jobs
 
 ### MD Simulation script
 
+The following script assumes a simulation was prepared using prepareamber.py conventions and the base name of the simulation is identical to the directory it is stored in.
+
 ```
 #!/bin/bash
 
@@ -141,10 +143,17 @@ cd ${SCRDIR}
 trap "mv *md3.nc $SLURM_SUBMIT_DIR" EXIT
 
 #run the MD, default to name of directory
-i=${SLURM_SUBMIT_DIR##*/}
-pmemd.cuda -O -i ${i}_md3.in -o $SLURM_SUBMIT_DIR/${i}_md3.out -p ${i}.prmtop -c ${i}_md2.rst -r ${i}_md3.rst -x ${i}_md3.nc -inf $SLURM_SUBMIT_DIR/mdinfo  
-
+prefix=${SLURM_SUBMIT_DIR##*/}
+pmemd.cuda -O -i ${prefix}_md3.in -o $SLURM_SUBMIT_DIR/${prefix}_md3.out -p ${prefix}.prmtop -c ${prefix}_md2.rst -r ${prefix}_md3.rst -x ${prefix}_md3.nc -inf $SLURM_SUBMIT_DIR/mdinfo  
 ```
+
+It is common to want to run multiple simulations of the same system.  This can be easily accomplished by using an array job (sbatch -a 1-3)  and modifying the last line above to:
+```
+pmemd.cuda -O -i ${prefix}_md3.in -o $SLURM_SUBMIT_DIR/${prefix}_${SLURM_ARRAY_TASK_ID}_md3.out -p ${prefix}.prmtop -c ${prefix}_md2.rst -r ${prefix}_${SLURM_ARRAY_TASK_ID}_md3.rst -x ${prefix}_${SLURM_ARRAY_TASK_ID}_md3.nc -inf $SLURM_SUBMIT_DIR/mdinfo.${SLURM_ARRAY_TASK_ID}  
+```
+
+Note this only has the desired result if the amber configuration sets initial velocities randomly (irest=0).
+
 
 ## Checking job status
 ```
