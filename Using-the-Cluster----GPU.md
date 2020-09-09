@@ -107,7 +107,7 @@ The following script assumes a simulation was prepared using prepareamber.py con
 #SBATCH --job I_forgot_to_name_my_jobs
 #SBATCH --nodes=1
 #SBATCH --partition=dept_gpu
-#SBATCH --gres:gpu=1
+#SBATCH --gres=gpu:1
 
 
 echo Running on `hostname`
