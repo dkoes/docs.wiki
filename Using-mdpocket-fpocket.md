@@ -1,0 +1,77 @@
+# mdpocket/fpocket
+mdpocket and its other associated programs are utilized by our group to find and analyze likely binding pockets for MD simulations. This will be an abbreviated version of the full documentation which can be found [here](http://fpocket.sourceforge.net/manual_fpocket2.pdf). The general workflow of using this suite of tools is: 1) prepare snapshots, 2) Identify pockets, 3) manually extract said pockets, 4) run the scoring for said extracted pockets. If you get stuck, the documentation is the place to go (or asking someone in the groups help channel on slack).
+
+## Step 1 -- Preparing snapshots
+The first thing you must do is align your simulation snapshots. This is done through the cpptraj tool. I assume that everything you need is in the current working directory. First make a snapshots directory:
+```
+mkdir snapshots
+```
+
+Then we must create the input file for cpptraj called traj_input.txt
+```
+parm foo.prmtop
+trajin foo_md3.nc 1 last 10
+strip :WAT,Cl- outprefix stripped
+autoimage
+rms first @CA
+trajout snapshots/snap.pdb pdb
+run
+```
+
+**foo.prmtop** is the topology file that you used for the MD simulation
+
+**foo_md3.nc** is the output trajectory file from the MD simulation (the 1 last 10 part will load every 10th frame)
+
+**strip** is a cpptraj command to remove atoms. Here we used it to remove the waters and chloride ions.
+
+**rms first @CA** is the command to align the trajectories to the first frame by the alpha carbons.
+
+**trajout snapshots/snap.pdb pdb**  will output the frames as individual pdbfiles into a snapshots directory. These are the basis for the input to the rest of the mdpocket/fpocket scripts.
+
+Which you can run with 
+```cpptraj < traj_input.txt```
+
+This will create a bunch of files in the snapshots directory, but unfortunately they are named in a not so friendly format. In order to name the files something more appropriate run the following commands:
+```
+cd snapshots
+ls | cut -f3 -d"." | awk '{print "mv snap.pdb."$0" snap_"$0".pdb"}' | sh
+cd ..
+```
+
+This will rename the files from _snap.pdb.#_ to _snap_#.pdb_
+
+## Step 2 -- Identifying pockets
+Now that the snapshot files are created, we must create an input file to mdpocket/fpocket which specifies each snapshot. Luckily, there should be a built-in script to generate this for you (I assume that createMDPocketInputFile.py is in your PATH, if not it comes with the mdpocket distribution)!
+```
+createMDPocketInputFile.py snapshots
+```
+This will create the **mdpocket_input.txt** file in the current working directory.
+
+Now we are ready to identify some pockets!
+```
+mdpocket -L mdpocket_input.txt
+```
+
+This will create a variety of output files, but the one we are most interested in is _mdpout_freq_grid.dx_ which is a grid file which contains measures of how frequently a given pocket is available across the snapshots.
+
+## Step 3 -- Manually extracting pockets
+Load the _mdpout_freq_grid.dx_ file into VMD for visualization. Once loaded, use the Graphics-> Representations window to change the Drawing Method to "Isosurface" and use the slider to adjust the "Isovalue". This represents the frequency that the given point is available across your snapshots (so 0.5 means open half the time). It is generally helpful to also load in one of the snapshots so you can get some idea for where the identified pockets are on the protein.
+
+Sadly, there is no great advice available here. You want pockets that are not too large, which also occur frequently. Once you have some isovalue which you are happy with, we can move on.
+
+Now we need to extract those specific pockets. This is done with the _extractIso.py_ script.
+```
+extractIso.py mdpout_freq_grid.dx mypocket.pdb <isovalue>
+```
+
+Then, you can load mypocket.pdb in pymol to split up multiple pockets if present and save them as their own PDB files.
+
+## Step 4 -- Run the scoring
+Now you are finally ready to actually run the scoring!
+```
+mdpocket -L mdpocket_input.txt -f my_pocket.pdb -v 10000
+```
+
+**Note** if you want the druggability_score  use fpocket -F <rest of command> instead of mdpocket -L <rest of command>
+
+Which will create a variety of output files. The mdpout_descriptors.txt contains all of the descriptors for each snapshot.
