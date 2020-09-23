@@ -4,6 +4,7 @@ This repository contains the collected wisdom of the research group.
 Hopefully the total amount of wisdom (including uncollected) is much larger, but if I had to summarize:
 
 * **Look at your data**
+* > This means don't assume your input is what it should be: What sanity checks have your run on your data? How do you know it is correct? 
 * **More pictures**
 
 ## General logistics
