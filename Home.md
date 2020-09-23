@@ -4,7 +4,7 @@ This repository contains the collected wisdom of the research group.
 Hopefully the total amount of wisdom (including uncollected) is much larger, but if I had to summarize:
 
 * **Look at your data**
-  * Never assume your data is what you think it should be. What sanity checks have your run on your data? How do you know it is correct? How is it distributed?  Are there missing values or outliers?  Have you visually inspected a random sample of data items? What is the correlation structure of the data?
+  * Never assume your data is what you think it should be. What sanity checks have your run on your data? How do you know it is correct? How is it distributed?  Are there missing values or outliers?  Have you visually inspected a random sample of data items? What is the correlation structure of the data?  If your results are good, are they good for the right reasons?  How do you know?
 * **More pictures**
   * No walls of text in presentations.
 
