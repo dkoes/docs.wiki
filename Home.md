@@ -4,8 +4,9 @@ This repository contains the collected wisdom of the research group.
 Hopefully the total amount of wisdom (including uncollected) is much larger, but if I had to summarize:
 
 * **Look at your data**
-  * This means don't assume your input is what it should be: What sanity checks have your run on your data? How do you know it is correct? 
+  * Never assume your data is what you think it should be. What sanity checks have your run on your data? How do you know it is correct? How is it distributed?  Are there missing values or outliers?  Have you visually inspected a random sample of data items? What is the correlation structure of the data?
 * **More pictures**
+  * No walls of text in presentations.
 
 ## General logistics
 * There is a weekly group meeting where one person presents a paper and a subset of people share recent results
