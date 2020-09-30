@@ -29,7 +29,7 @@ run
 **trajout snapshots/snap.pdb pdb multi**  will output the frames as individual pdbfiles into a snapshots directory. These are the basis for the input to the rest of the mdpocket/fpocket scripts.
 
 Which you can run with 
-```cpptraj < traj_input.txt```
+```cpptraj -i traj_input.txt```
 
 This will create a bunch of files in the snapshots directory, but unfortunately they are named in a not so friendly format. In order to name the files something more appropriate run the following commands:
 ```
