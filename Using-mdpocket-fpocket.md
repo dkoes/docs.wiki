@@ -2,7 +2,7 @@
 mdpocket and its other associated programs are utilized by our group to find and analyze likely binding pockets for MD simulations. This will be an abbreviated version of the full documentation which can be found [here](http://fpocket.sourceforge.net/manual_fpocket2.pdf). The general workflow of using this suite of tools is: 1) prepare snapshots, 2) Identify pockets, 3) manually extract said pockets, 4) run the scoring for said extracted pockets. If you get stuck, the documentation is the place to go (or asking someone in the groups help channel on slack).
 
 ## Step 1 -- Preparing snapshots
-The first thing you must do is align your simulation snapshots. This is done through the cpptraj tool. I assume that everything you need is in the current working directory. First make a snapshots directory:
+The first thing you must do is align your simulation snapshots. This is done through the cpptraj tool (on the cluster you will need to `module load amber` to get this in your path). I assume that everything you need is in the current working directory. First make a snapshots directory:
 ```
 mkdir snapshots
 ```
