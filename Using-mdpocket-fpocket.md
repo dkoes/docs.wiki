@@ -20,13 +20,13 @@ run
 
 **foo.prmtop** is the topology file that you used for the MD simulation
 
-**foo_md3.nc** is the output trajectory file from the MD simulation (the 1 last 10 part will load every 10th frame)
+**foo_md3.nc** is the output trajectory file from the MD simulation (the 1 last 10 part will load every 10th frame).  If you have multiple trajectories you can provide multiple trajin commands.
 
 **strip** is a cpptraj command to remove atoms. Here we used it to remove the waters and chloride ions.
 
 **rms first @CA** is the command to align the trajectories to the first frame by the alpha carbons.
 
-**trajout snapshots/snap.pdb pdb**  will output the frames as individual pdbfiles into a snapshots directory. These are the basis for the input to the rest of the mdpocket/fpocket scripts.
+**trajout snapshots/snap.pdb pdb multi**  will output the frames as individual pdbfiles into a snapshots directory. These are the basis for the input to the rest of the mdpocket/fpocket scripts.
 
 Which you can run with 
 ```cpptraj < traj_input.txt```
