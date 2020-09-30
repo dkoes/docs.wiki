@@ -14,7 +14,7 @@ trajin foo_md3.nc 1 last 10
 strip :WAT,Cl- outprefix stripped
 autoimage
 rms first @CA
-trajout snapshots/snap.pdb pdb
+trajout snapshots/snap.pdb pdb multi
 run
 ```
 
