@@ -38,10 +38,10 @@ ls snap.pdb.* | cut -f3 -d"." | awk '{print "mv snap.pdb."$0" snap_"$0".pdb"}' |
 cd ..
 ```
 
-This will rename the files from _snap.pdb.#_ to _snap_#.pdb_
+This will rename the files from _snap.pdb.#_ to _snap_#.pdb_  and move you back into the starting directory. You will never need to be in the snapshots directory again.
 
 ## Step 2 -- Identifying pockets
-Now that the snapshot files are created, we must create an input file to mdpocket/fpocket which specifies each snapshot. Luckily, there should be a built-in script to generate this for you (I assume that createMDPocketInputFile.py is in your PATH, if not it comes with the mdpocket distribution)!
+Now that the snapshot files are created, we must create an input file to mdpocket/fpocket which specifies each snapshot. Remember that you need to be in the root directory NOT snapshots! Luckily, there should be a built-in script to generate this for you (I assume that createMDPocketInputFile.py is in your PATH, if not it comes with the mdpocket distribution)!
 ```
 createMDPocketInputFile.py snapshots
 ```
