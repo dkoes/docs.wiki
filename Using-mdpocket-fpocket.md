@@ -41,9 +41,9 @@ cd ..
 This will rename the files from _snap.pdb.#_ to _snap_#.pdb_  and move you back into the starting directory. You will never need to be in the snapshots directory again.
 
 ## Step 2 -- Identifying pockets
-Now that the snapshot files are created, we must create an input file to mdpocket/fpocket which specifies each snapshot. Remember that you need to be in the root directory NOT snapshots! Luckily, there should be a built-in script to generate this for you (I assume that createMDPocketInputFile.py is in your PATH, if not it comes with the mdpocket distribution)!
+Now that the snapshot files are created, we must create an input file to mdpocket/fpocket which specifies each snapshot. Remember that you need to be in the root directory NOT snapshots! Luckily, there should be a built-in script to generate this for you (I assume that you are running on the cluster, if not it comes with the mdpocket distribution, and will be present wherever you installed the package)!
 ```
-createMDPocketInputFile.py snapshots
+python /net/pulsar/home/koes/dkoes/build/fpocket2/scripts/createMDPocketInputFile.py snapshots mdpocket_input.txt
 ```
 This will create the **mdpocket_input.txt** file in the current working directory.
 
