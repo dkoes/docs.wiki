@@ -49,7 +49,7 @@ This will create the **mdpocket_input.txt** file in the current working director
 
 Now we are ready to identify some pockets!
 ```
-mdpocket -L mdpocket_input.txt
+/net/pulsar/home/koes/dkoes/build/fpocket2/bin/mdpocket -L mdpocket_input.txt
 ```
 
 This will create a variety of output files, but the one we are most interested in is _mdpout_freq_grid.dx_ which is a grid file which contains measures of how frequently a given pocket is available across the snapshots.
@@ -61,7 +61,7 @@ Sadly, there is no great advice available here. You want pockets that are not to
 
 Now we need to extract those specific pockets. This is done with the _extractIso.py_ script.
 ```
-extractIso.py mdpout_freq_grid.dx mypocket.pdb <isovalue>
+python /net/pulsar/home/koes/dkoes/build/fpocket2/scripts/extractIso.py mdpout_freq_grid.dx mypocket.pdb <isovalue>
 ```
 
 Then, you can load mypocket.pdb in pymol to split up multiple pockets if present and save them as their own PDB files.
@@ -69,7 +69,7 @@ Then, you can load mypocket.pdb in pymol to split up multiple pockets if present
 ## Step 4 -- Run the scoring
 Now you are finally ready to actually run the scoring!
 ```
-mdpocket -L mdpocket_input.txt -f my_pocket.pdb -v 10000
+/net/pulsar/home/koes/dkoes/build/fpocket2/bin/mdpocket -L mdpocket_input.txt -f my_pocket.pdb -v 10000
 ```
 
 **Note** if you want the druggability_score  use fpocket -F <rest of command> instead of mdpocket -L <rest of command>
