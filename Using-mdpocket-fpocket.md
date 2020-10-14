@@ -61,7 +61,7 @@ Sadly, there is no great advice available here. You want pockets that are not to
 
 Now we need to extract those specific pockets. This is done with the _extractIso.py_ script.
 ```
-python /net/pulsar/home/koes/dkoes/build/fpocket2/scripts/extractIso.py mdpout_freq_grid.dx mypocket.pdb <isovalue>
+python /net/pulsar/home/koes/dkoes/build/fpocket2/scripts/extractIsoPdb.py mdpout_freq_grid.dx mypocket.pdb <isovalue>
 ```
 
 Then, you can load mypocket.pdb in pymol to split up multiple pockets if present and save them as their own PDB files.
