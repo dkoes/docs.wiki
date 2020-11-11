@@ -9,6 +9,5 @@
 * PI (dkoes) is listed last in the authors.  Do not specify Dr or PhD
 * In acknowledgements reference whatever the current grant funding the group is (e.g. R01GM108340 from NIGMS)
 * Limit the amount of background color to save ink.
-* Pitt seal (or new style logo) for top corners (can put other affiliated logos as well): https://upload.wikimedia.org/wikipedia/en/f/fb/University_of_Pittsburgh_seal.svg
-
+* Pitt seal (or new style logo) for top corners (can put other affiliated logos as well): https://upload.wikimedia.org/wikipedia/en/f/fb/University_of_Pittsburgh_seal.svg or
 https://www.brand.pitt.edu/visual-identity/primary-logo
