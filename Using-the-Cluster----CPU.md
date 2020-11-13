@@ -72,3 +72,9 @@ squeue -u USERNAME
 
 ## Checking output
 Upon completion anything printed to stdout/stderr should be copied into a file `slurm-<jobid>.out`.  This is the first place to look for errors when jobs end abruptly.
+
+## Cluster status
+
+To see the number of available nodes/cores:
+
+`sinfo  --format="%.12P %.12F %C"`
