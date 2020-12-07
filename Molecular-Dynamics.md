@@ -1,3 +1,6 @@
+A good overview of molecular dynamics in general:
+https://www.livecomsjournal.org/article/5957-best-practices-for-foundations-in-molecular-simulations-article-v1-0
+
 # Amber
 Our group typically uses Amber for performing molecular dynamics. Amber
 describes both a set of force fields and a suite of MD programs. The Amber
