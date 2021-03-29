@@ -79,7 +79,7 @@ protein with ligand structures containing the desired hydrogens to
 
 ### ImportError: Check that obabel is on your path<a name="obabel"></a>
 Find the `obabel` install location. If you cannot find it, [install it](https://openbabel.org/docs/dev/Installation/install.html).
-Then add the directory it's in to your PATH if it isn't there already. [(Back)](#troubleshoot)
+Then add the directory it's in to your PATH if it isn't there already. *On the cluster* add `/net/pulsar/home/koes/dkoes/local/bin` to your `PATH` environment variable. [(Back)](#troubleshoot)
 
 ### ImportError: Check that AMBER binaries are on your path<a name="amberbin"></a>
 Find the AMBER install location. On the cluster, look in `/usr/local`, and on a
