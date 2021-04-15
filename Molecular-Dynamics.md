@@ -133,6 +133,35 @@ with Gaussian (available on the cluster) may be required.
   file in your text editor.  
 [(Back)](#troubleshoot)
 
+# Post-processing trajectories
+
+In order to analyze trajectories, they need to be processed so that the protein is aligned and water is wrapped into the periodic box.  Additionally, we typically downsample to every 10th frame.  By convention, we store post-processed trajectories as dcd files.  In order to process a trajectory with suffix foo, provide the following input to `cpptraj`:
+```
+parm foo.prmtop
+trajin foo_md3.nc 1 last 10
+autoimage
+rms first @CA
+trajout foo.dcd dcd nobox
+```
+If you are running `cpptraj` interactively you will have to also type `run`.  If you do this a lot you may want to create a script like this:
+```
+#!/bin/bash
+
+#convert prepare_amber nc to dcd, takes basename
+#prints out commands to send to cpptraj
+
+echo "parm ${1}.prmtop"
+echo "trajin ${1}_md3.nc 1 last 10"
+echo "autoimage"
+echo "rms first @CA"
+echo "trajout ${1}.dcd dcd nobox"
+```
+
+which you can then run with
+```
+ptrajit foo | cpptraj
+```
+
 # Running on the Cluster
 
 Full production simulations (md3) should be run on the cluster.
