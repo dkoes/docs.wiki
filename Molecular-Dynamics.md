@@ -143,7 +143,7 @@ autoimage
 rms first @CA
 trajout foo.dcd dcd nobox
 ```
-If you are running `cpptraj` interactively you will have to also type `run`.  If you do this a lot you may want to create a script like this:
+If you are running `cpptraj` interactively you will have to also type `run`.  **Do not call run multiple times in a single session.** It will apply all the commands you've typed during the session, including those before the previous `run` you typed. If you want to efficiently process multiple trajectories, you will want to create a script like this:
 ```
 #!/bin/bash
 
