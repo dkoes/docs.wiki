@@ -119,7 +119,7 @@ cd $SLURM_SUBMIT_DIR
 #scratch drive folder to work in
 SCRDIR=/scr/${SLURM_JOB_ID}
 
-module load amber/18
+module load amber/20
 
 #if the scratch drive doesn't exist (it shouldn't) make it.
 if [[ ! -e $SCRDIR ]]; then
