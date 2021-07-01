@@ -185,3 +185,19 @@ module load cuda/10.1
 export PYTHONPATH=$PYTHONPATH:/net/pulsar/home/koes/dkoes/local/lib/python3.6/site-packages
 export LD_LIBRARY_PATH=/net/pulsar/home/koes/dkoes/local/lib:$LD_LIBRARY_PATH
 ```
+
+## Running pytorch on g019 (A100 node)
+
+Node g019 contains four NVIDIA A100 GPUs that are very fast and have 40gb of memory each. However, they use a newer CUDA architecture (sm_80) that requires CUDA 11. If you try to run pytorch using these GPUs when you have an older version of CUDA loaded, you will get the following error message:
+```
+A100-PCIE-40GB with CUDA capability sm_80 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_70.
+If you want to use the A100-PCIE-40GB GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+```
+To get around this, you have to first `module unload cuda` and then `module load cuda/11.1`. Keep in mind that this change should be made in your .bashrc file, as well.
+
+Then, get the approprate command from the [pytorch website](https://pytorch.org/) to update to the latest stable version for CUDA 11.1. As of writing this, that command is:
+
+```bash
+pip3 install torch==1.9.0+cu111 torchvision==0.10.0+cu111 torchaudio==0.9.0 -f https://download.pytorch.org/whl/torch_stable.html
+```
