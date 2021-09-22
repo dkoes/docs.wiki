@@ -26,7 +26,11 @@ your Amber installation directory, with your PATH, PYTHONPATH, and
 LD\_LIBRARY\_PATH updated accordingly. Amber provides a helper script to assist
 in doing this properly, so `source path/to/amber/amber.sh` should update all
 the required environment variables; you may want to add this command to an
-appropriate dotfile (e.g. your `.bashrc` if you are using bash).  You will also
+appropriate dotfile (e.g. your `.bashrc` if you are using bash).  
+
+On the cluster the simplest way to setup your amber environment is to run `module load amber/20`
+
+You will also
 need to have the `obabel` executable on your path (if you are running on one of
 our group's workstations or on the cluster, this file is likely to already be
 either in a system install location or somewhere in the `dkoes` home directory
