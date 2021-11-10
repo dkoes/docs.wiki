@@ -42,8 +42,8 @@ color_by_mutation protein1, protein2`
  * Fetch PDB 3TU1
  * Remove waters
  * Color protein with white carbon color scheme
-    * Show as cartoon with thin sticks
- * Color ligand with green carbon color scheme and display as sticks
+    * Show as cartoon with thin sticks (radius 0.15)
+ * Color ligand with green carbon color scheme and display as sticks (normal radius)
  * Add transparent protein surface (0.2)
  * Orient around the ligand
  * Find the polar contacts between the ligand and other atoms
