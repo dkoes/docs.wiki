@@ -37,3 +37,13 @@ Here is how you align two proteins:
 * In PyMOL, execute the following:
 ` run color_by_mutation.py;
 color_by_mutation protein1, protein2`
+
+## Example Project
+ * Fetch PDB 3TU1
+ * Remove waters
+ * Color protein with white carbon color scheme
+    * Show as cartoon with thin sticks
+ * Color ligand with green carbon color scheme and display as sticks
+ * Add transparent protein surface (0.2)
+ * Orient around the ligand
+ * Find the polar contacts between the ligand and other atoms
