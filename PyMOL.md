@@ -47,3 +47,6 @@ color_by_mutation protein1, protein2`
  * Add transparent protein surface (0.2)
  * Orient around the ligand
  * Find the polar contacts between the ligand and other atoms
+ * Ray trace and save as 800x600 png
+
+![](https://raw.githubusercontent.com/dkoes/docs/master/3tu1.png)
