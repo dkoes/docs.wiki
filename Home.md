@@ -17,3 +17,13 @@ Hopefully the total amount of wisdom (including uncollected) is much larger, but
 * Full-time researchers provide daily status reports over slack via the Howdy bot.  Following agile stand-up meeting conventions, there are two questions.
   * What did you do yesterday
   * What did you do today (answer should include if there is anything you are blocked on)
+
+## Background Reading
+
+ * [Molecular Interactions](https://pubs.acs.org/doi/full/10.1021/jm100112j)
+ * [Pharmacophore Search](https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1468)
+ * [Docking](https://www.nature.com/articles/nrd1549/boxes/bx2)
+ * [Molecular Dynamics](https://www.livecomsjournal.org/index.php/livecoms/article/view/v1i1e5957)
+
+
+
