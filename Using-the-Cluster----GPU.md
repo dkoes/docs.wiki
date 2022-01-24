@@ -95,7 +95,7 @@ Can specify individual jobs
 `sbatch -a 12,14 your_array_job_script.slurm`
 
 ### Updating the maximum number of running jobs from an array
-`scontrol update ArrayTaskThrottle=<my % limit> JobId=<my array id>`
+`scontrol update ArrayTaskThrottle=<my maximum number of jobs> JobId=<my array id>`
 
 ### MD Simulation script
 
