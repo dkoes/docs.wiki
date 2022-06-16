@@ -20,27 +20,31 @@ encounter problems.
 We maintain a shared script,
 [prepareamber.py](https://github.com/dkoes/md-scripts/blob/master/prepareamber.py),
 to automate the process of setting up and running Amber MDs as much as
-possible. Before using it, you must have a working Amber installation with
-properly defined environment variables - i.e. your AMBERHOME should be set to
-your Amber installation directory, with your PATH, PYTHONPATH, and
-LD\_LIBRARY\_PATH updated accordingly. Amber provides a helper script to assist
-in doing this properly, so `source path/to/amber/amber.sh` should update all
-the required environment variables; you may want to add this command to an
-appropriate dotfile (e.g. your `.bashrc` if you are using bash).  
+possible. 
 
-On the cluster the simplest way to setup your amber environment is to run `module load amber/20`
+### Installation
+First clone the git repository.
+```
+git clone https://github.com/dkoes/md-scripts.git
+```
+If you did this in your home directory you will be able to run prepareamber.py by typing `~/md-scripts/prepareamber.py` (the `~` is a shorthand for your home directory).
 
-You will also
-need to have the `obabel` executable on your path (if you are running on one of
-our group's workstations or on the cluster, this file is likely to already be
-either in a system install location or somewhere in the `dkoes` home directory
-\- relative to your own home directory, try looking in `../dkoes/bin` or
-`../dkoes/local/bin` if `which obabel` doesn't return anything). If you can't
-find it, you may need to [install
-OpenBabel](https://openbabel.org/docs/dev/Installation/install.html). You'll
-also need to `pip install plumbum`. 
+You will need to install prepareamber.py's dependencies.  The most difficult is openmm/openff, which you can install with [conda](https://anaconda.org/conda-forge/openmm) or simply link to the copy installed in `~dkoes/local`:
+```
+export PYTHONPATH=$PYTHONPATH:/net/pulsar/home/koes/dkoes/local/lib/python3.8/site-packages/
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/net/pulsar/home/koes/dkoes/local/lib
+export PATH=$PATH:/net/pulsar/home/koes/dkoes/local/bin
+```
+Install other dependencies with pip:
+```
+pip install plumbum cython xmltodict
+```
 
-After all that's done, you should be ready to run the script. `prepareamber.py
+On the cluster, setup your amber environment with `module load amber`
+
+### Running the script
+
+ `prepareamber.py
 --help` will give you a list of options (and if it fails, it will let you know
 anything you missed in the previous step, which you should go back and
 address). The most basic invocation just provides the script one or more
