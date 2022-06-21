@@ -24,6 +24,6 @@ Hopefully the total amount of wisdom (including uncollected) is much larger, but
  * [Pharmacophore Search](https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1468)
  * [Docking](https://www.nature.com/articles/nrd1549/boxes/bx2)
  * [Molecular Dynamics](https://www.livecomsjournal.org/index.php/livecoms/article/view/v1i1e5957)
-
+ * [Protein-Ligand Scoring](https://www.frontiersin.org/articles/10.3389/fbinf.2022.885983/full)
 
 
