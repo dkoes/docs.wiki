@@ -119,7 +119,7 @@ cd $SLURM_SUBMIT_DIR
 #scratch drive folder to work in
 SCRDIR=/scr/${SLURM_JOB_ID}
 
-module load amber/20
+module load amber
 
 #if the scratch drive doesn't exist (it shouldn't) make it.
 if [[ ! -e $SCRDIR ]]; then
@@ -134,15 +134,13 @@ cp $SLURM_SUBMIT_DIR/*.in ${SCRDIR}
 cp $SLURM_SUBMIT_DIR/*.prmtop ${SCRDIR}
 cp $SLURM_SUBMIT_DIR/*_md2.rst ${SCRDIR}
 cp $SLURM_SUBMIT_DIR/*.inpcrd ${SCRDIR}
-cp $SLURM_SUBMIT_DIR/dist.RST ${SCRDIR}
 
 cd ${SCRDIR}
-
 
 #setup to copy files back to working dir on exit
 trap "mv *md3.nc $SLURM_SUBMIT_DIR" EXIT
 
-#run the MD, default to name of directory
+#run the MD, default to name of directory  CHANGE THIS IF YOUR DIRECTORY ISN'T YOUR PREFIX
 prefix=${SLURM_SUBMIT_DIR##*/}
 pmemd.cuda -O -i ${prefix}_md3.in -o $SLURM_SUBMIT_DIR/${prefix}_md3.out -p ${prefix}.prmtop -c ${prefix}_md2.rst -r ${prefix}_md3.rst -x ${prefix}_md3.nc -inf $SLURM_SUBMIT_DIR/mdinfo  
 ```
