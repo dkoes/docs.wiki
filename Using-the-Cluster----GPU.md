@@ -111,7 +111,7 @@ The following script assumes a simulation was prepared using prepareamber.py con
 
 
 echo Running on `hostname`
-echo workdir $PBS_O_WORKDIR
+echo workdir $SLURM_SUBMIT_DIR
 echo ld_library_path $LD_LIBRARY_PATH
 
 cd $SLURM_SUBMIT_DIR
