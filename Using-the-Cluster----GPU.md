@@ -22,7 +22,7 @@ Additional configuration can be done by setting special variables within the slu
 
 ## Queues 
 
-`dept_gpu` All departmental GPU nodes.  Anyone can use.  About half of these nodes I bought, but I was taught to share as a child so they are in the departmental queue.
+`dept_gpu` All departmental GPU nodes.  Anyone can use.  
 
 `any_gpu`  Job will be scheduled on any available GPU (including nodes in group queues), but has a time limit of 24 hours.  Jobs can be preempted (killed and restarted) if the node is needed by a job in the regular queue.  Use this is you have a lot of short jobs or jobs with frequent checkpoints.
 
