@@ -64,7 +64,7 @@ Now we need to extract those specific pockets. This is done with the _extractIso
 python /net/pulsar/home/koes/dkoes/build/fpocket2/scripts/extractIsoPdb.py mdpout_freq_grid.dx allpockets.pdb <isovalue>
 ```
 
-Then, you can load mypocket.pdb in pymol to split up multiple pockets if present and save them as their own PDB files.
+Then, you can load allpockets.pdb in pymol to split up multiple pockets if present and save them as their own individual PDB file (e.g. my_pocket.pdb)
 
 ## Step 4 -- Run the scoring
 Now you are finally ready to actually run the scoring!
