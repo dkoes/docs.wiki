@@ -84,5 +84,7 @@ done
 
 The will perform a full analysis of each snapshot, identifying all the pockets in that snapshot.  To pull out the druggability score for only the pocket you are interested in, use the script:
 ```
-/net/pulsar/home/koes/dkoes/git/scripts/extract_pockets.py
+/net/pulsar/home/koes/dkoes//git/scripts/extract_pockets.py pocket.pdb snapshots > druggability.txt
 ```
+
+This will put descriptors for just pocket.pdb, including the druggability score, into `druggability.txt`.
