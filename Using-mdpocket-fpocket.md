@@ -73,7 +73,14 @@ Now you are finally ready to actually run the scoring!
 ```
 The mdpout_descriptors.txt contains all of the descriptors for each snapshot.
 
-**Note** if you want the druggability_score  use fpocket -F <rest of command> instead of mdpocket -L <rest of command>
+**Note** if you want the druggability_score  use 
+
+```bash
+for i in snapshots/*.pdb 
+do
+ fpocket -f $i
+done
+```
 
 The will perform a full analysis of each snapshot, identifying all the pockets in that snapshot.  To pull out the druggability score for only the pocket you are interested in, use the script:
 ```
