@@ -7,7 +7,7 @@
 * Horizontal (landscape) orientation is preferred 
 * Powerpoint, Google Slides, InkScape, OmniGraffle are all reasonable programs to use, but none are great
 * PI (dkoes) is listed last in the authors.  Do not specify Dr or PhD
-* In acknowledgements reference whatever the current grant funding the group is (e.g. R01GM108340 from NIGMS)
+* In acknowledgements reference whatever the current grant funding the group is (e.g. R35GM140753 from NIGMS)
 * Limit the amount of background color to save ink.
 * Pitt seal (or new style logo) for top corners (can put other affiliated logos as well): https://upload.wikimedia.org/wikipedia/en/f/fb/University_of_Pittsburgh_seal.svg or
 https://www.brand.pitt.edu/sites/default/files/shield_master_brand_logos_1.zip
