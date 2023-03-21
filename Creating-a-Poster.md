@@ -9,7 +9,7 @@
 * PI (dkoes) is listed last in the authors.  Do not specify Dr or PhD
 * In acknowledgements reference whatever the current grant funding the group is (e.g. R35GM140753 from NIGMS)
 * Limit the amount of background color to save ink.
-* Pitt seal (or new style logo) for top corners (can put other affiliated logos as well): https://upload.wikimedia.org/wikipedia/en/f/fb/University_of_Pittsburgh_seal.svg or
+* Pitt seal (or [new style logo](https://www.brand.pitt.edu/visual-identity/primary-logo)) for top corners (can put other affiliated logos as well): https://upload.wikimedia.org/wikipedia/en/f/fb/University_of_Pittsburgh_seal.svg or
 https://www.brand.pitt.edu/sites/default/files/shield_master_brand_logos_1.zip
 * [CPCB logo](https://github.com/dkoes/docs/raw/master/figs/cpcblarge.pdf) for CPCB students 
 * Traditional design advice: https://undergraduate.oregonstate.edu/research/resources/students/stage-3-presenting-your-work/posters
