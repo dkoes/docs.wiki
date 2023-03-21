@@ -11,6 +11,7 @@
 * Limit the amount of background color to save ink.
 * Pitt seal (or new style logo) for top corners (can put other affiliated logos as well): https://upload.wikimedia.org/wikipedia/en/f/fb/University_of_Pittsburgh_seal.svg or
 https://www.brand.pitt.edu/sites/default/files/shield_master_brand_logos_1.zip
+* [CPCB logo](https://github.com/dkoes/docs/raw/master/figs/cpcblarge.pdf) for CPCB students 
 * Traditional design advice: https://undergraduate.oregonstate.edu/research/resources/students/stage-3-presenting-your-work/posters
 * Nontraditional design advice: https://www.youtube.com/watch?v=1RwJbhkCA58
 * A basic template in Google Docs for a small poster: https://docs.google.com/presentation/d/17EUhbXX3GD3k3bOQ__JEmoCxT2BE9Pb0mBqFyUpOdtw/edit?usp=sharing
