@@ -71,7 +71,7 @@ export PATH=/net/pulsar/home/koes/dkoes/local/bin:$PATH
 export LD_LIBRARY_PATH=/net/pulsar/home/koes/dkoes/local/lib
 export PYTHONPATH=/net/pulsar/home/koes/dkoes/local/python
 
-module load cuda/10.2
+module load cuda
 
 #if necessary make a scr drive and copy files to it
 
