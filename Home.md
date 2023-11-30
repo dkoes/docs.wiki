@@ -18,6 +18,19 @@ Hopefully the total amount of wisdom (including uncollected) is much larger, but
   * What did you do yesterday
   * What did you do today (answer should include if there is anything you are blocked on)
 
+## Presentations
+ * Generally everyone will present a paper each semester
+   * Focus should be on explaining and contextualizing paper
+   * 10-20 minutes as needed (methods papers are expected to take longer)
+   * Include thoughts on weaknesses of the paper and possible next steps
+   * Typically will avoid critique of presentation, but should still strive for good presentation skills
+ * Full-time researchers and occasionally undergraduates will give a **research talk**
+   * Present your own research project
+   * Accessible to general scientific audience unfamiliar with your research
+   * Include motivation and background
+   * Should be a polished 15-20 minutes presentation
+   * Group will critique presentation
+
 ## Background Reading
 
  * [Molecular Interactions](https://pubs.acs.org/doi/full/10.1021/jm100112j)
