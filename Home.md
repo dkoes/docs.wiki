@@ -32,6 +32,7 @@ Hopefully the total amount of wisdom (including uncollected) is much larger, but
    * Include motivation and background
    * Should be a polished 15-20 minutes presentation
    * Group will critique presentation
+   * Figures should be original (preferred) or properly cited.
 
 ## Background Reading
 
