@@ -24,6 +24,8 @@ Hopefully the total amount of wisdom (including uncollected) is much larger, but
    * 10-20 minutes as needed (methods papers are expected to take longer)
    * Include thoughts on weaknesses of the paper and possible next steps
    * Typically will avoid critique of presentation, but should still strive for good presentation skills
+       * Avoid walls of text
+       * Okay to use figures from paper 
  * Full-time researchers and occasionally undergraduates will give a **research talk**
    * Present your own research project
    * Accessible to general scientific audience unfamiliar with your research
