@@ -17,6 +17,7 @@ Hopefully the total amount of wisdom (including uncollected) is much larger, but
 * Full-time researchers provide daily status reports over slack via the Alice bot.  Following agile stand-up meeting conventions, there are two questions.
   * What did you do yesterday
   * What did you do today (answer should include if there is anything you are blocked on)
+* For modeling projects, final results, notebooks, data, and methods descriptions should be uploaded to the shared [Modeling](https://pitt-my.sharepoint.com/:f:/g/personal/dkoes_pitt_edu/EnQC8rvvXJdLnHP01XTkzjABak0-dDQMuhRr7vcfVK8H1Q?e=bXOC0p) folder.  Sufficient information and detail should be provided so that another person could take over the project.
 
 ## Presentations
  * Generally everyone will present a paper each semester
