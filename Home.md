@@ -34,6 +34,7 @@ Hopefully the total amount of wisdom (including uncollected) is much larger, but
    * Should be a polished 15-20 minutes presentation
    * Group will critique presentation
    * Figures should be original (preferred) or properly cited.
+ * [A simple Pitt themed template](https://docs.google.com/presentation/d/1Zsmk9DceTQjYHdxl5JBV5eQOzKU8AXdNOPA0O3qBsQ8/edit?usp=sharing)
 
 ## Background Reading
 
