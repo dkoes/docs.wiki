@@ -40,7 +40,7 @@ Install other dependencies with pip:
 pip install plumbum cython xmltodict typing_extensions -U
 ```
 
-On the cluster, setup your amber environment with `module load amber`
+On the cluster, setup your amber environment with `module load amber/22`
 
 ### Running the script
 
