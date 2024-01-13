@@ -119,7 +119,7 @@ cd $SLURM_SUBMIT_DIR
 #scratch drive folder to work in
 SCRDIR=/scr/${SLURM_JOB_ID}
 
-module load amber
+module load amber/22
 
 #if the scratch drive doesn't exist (it shouldn't) make it.
 if [[ ! -e $SCRDIR ]]; then
@@ -179,7 +179,7 @@ Upon completion anything printed to stdout/stderr should be copied into a file `
 
 You will need to setup your local environment:
 ```
-module load cuda/10.1
+module load cuda
 export PYTHONPATH=$PYTHONPATH:/net/pulsar/home/koes/dkoes/local/lib/python3.6/site-packages
 export LD_LIBRARY_PATH=/net/pulsar/home/koes/dkoes/local/lib:$LD_LIBRARY_PATH
 ```
@@ -192,7 +192,6 @@ A100-PCIE-40GB with CUDA capability sm_80 is not compatible with the current PyT
 The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_70.
 If you want to use the A100-PCIE-40GB GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
 ```
-To get around this, you have to first `module unload cuda` and then `module load cuda/11.1`. Keep in mind that this change should be made in your .bashrc file, as well.
 
 Then, get the approprate command from the [pytorch website](https://pytorch.org/) to update to the latest stable version for CUDA 11.1. As of writing this, that command is:
 
