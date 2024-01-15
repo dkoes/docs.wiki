@@ -35,7 +35,7 @@ Hopefully the total amount of wisdom (including uncollected) is much larger, but
    * Group will critique presentation
    * Figures should be original (preferred) or properly cited.
  * [A simple Pitt themed template](https://docs.google.com/presentation/d/1Zsmk9DceTQjYHdxl5JBV5eQOzKU8AXdNOPA0O3qBsQ8/edit?usp=sharing)
-
+ * **Share your presentation in #general** before your talk.
 ## Background Reading
 
  * [Molecular Interactions](https://pubs.acs.org/doi/full/10.1021/jm100112j)
