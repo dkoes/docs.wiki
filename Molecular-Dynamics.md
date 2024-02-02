@@ -37,6 +37,7 @@ export PATH=$PATH:/net/pulsar/home/koes/dkoes/local/bin
 ```
 Install other dependencies with pip:
 ```
+module load anaconda
 pip install plumbum cython xmltodict typing_extensions -U
 ```
 
