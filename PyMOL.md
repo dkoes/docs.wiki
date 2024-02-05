@@ -12,6 +12,7 @@ PyMOL is a commercial project built on an open source foundation.  You can downl
 ## Learning
   * [Getting started](https://pymolwiki.org/index.php/Practical_Pymol_for_Beginners)
   * [YouTube tutorials](https://www.youtube.com/playlist?list=PLwou46-vQBXNi7vBvWch4W2z2nwr8I55r)
+  * [Tips and Tricks](https://docs.google.com/document/d/1rnQC_yfVz3sn1ps6jn_Dgj2SNjGULSdipZXf9IP9HHU/edit?usp=sharing)
 
 ## Creating Figures
  * Do **not** save as an image or (horrors!) take a screenshot.  For best results, [ray trace](https://pymolwiki.org/index.php/Ray) the scene and then save the image (using the `ray` and `png` commands).  Note that newer versions of PyMOL support ray tracing from within the Export Image dialog).
