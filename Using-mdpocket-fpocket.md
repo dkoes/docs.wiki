@@ -31,6 +31,19 @@ run
 Which you can run with 
 ```cpptraj -i traj_input.txt```
 
+If you have three replicates, use below:
+```
+parm foo.prmtop
+trajin foo_md3_1.nc 1 last 10
+trajin foo_md3_2.nc 1 last 10
+trajin foo_md3_3.nc 1 last 10
+reference foo.rst7
+strip :WAT,Cl-,Na+ outprefix stripped
+autoimage
+rms reference @CA    #Or a subset of stable residues for example :1-9,31-334@CA
+trajout snapshots/snap.pdb pdb multi
+run
+```
 This will create a bunch of files in the snapshots directory, but unfortunately they are named in a not so friendly format. In order to name the files something more appropriate run the following commands:
 ```
 cd snapshots
