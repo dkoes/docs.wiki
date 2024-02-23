@@ -73,8 +73,13 @@ Now you are finally ready to actually run the scoring!
 ```
 The mdpout_descriptors.txt contains all of the descriptors for each snapshot.
 
-**Note** if you want the druggability_score  use 
-
+**Note** if you want the druggability_score:  
+First add fpocket in your PATH by adding below lines to ~/.bashrc:
+```
+export PYTHONPATH=$PYTHONPATH:/net/pulsar/home/koes/dkoes/build/fpocket2/bin
+alias fpocket='/net/pulsar/home/koes/dkoes/build/fpocket2/bin/fpocket'
+``` 
+Then use:
 ```bash
 for i in snapshots/*.pdb 
 do
