@@ -61,7 +61,7 @@ Sadly, there is no great advice available here. You want pockets that are not to
 
 Now we need to extract those specific pockets. This is done with the _extractIso.py_ script.
 ```
-python2 /net/pulsar/home/koes/dkoes/build/fpocket2/scripts/extractISOPdb.py mdpout_freq_grid.dx allpockets.pdb <isovalue>
+python /net/pulsar/home/koes/dkoes/build/fpocket2/scripts/extractISOPdb.py mdpout_freq_grid.dx allpockets.pdb <isovalue>
 ```
 
 Then, you can load allpockets.pdb in pymol to split up multiple pockets if present and save them as their own individual PDB file (e.g. my_pocket.pdb)
@@ -84,7 +84,7 @@ done
 
 This will perform a full analysis of each snapshot, identifying all the pockets in that snapshot.  To pull out the druggability score for only the pocket you are interested in, use the script:
 ```
-python2 /net/pulsar/home/koes/dkoes//git/scripts/extract_pockets.py pocket.pdb snapshots > druggability.txt
+python /net/pulsar/home/koes/dkoes//git/scripts/extract_pockets.py pocket.pdb snapshots > druggability.txt
 ```
 
 This will put descriptors for just pocket.pdb, including the druggability score, into `druggability.txt`.
