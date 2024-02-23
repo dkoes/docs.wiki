@@ -11,7 +11,7 @@ Then we must create the input file for cpptraj called traj_input.txt
 ```
 parm foo.prmtop
 trajin foo_md3.nc 1 last 10
-strip :WAT,Cl- outprefix stripped
+strip :WAT,Cl-,Na+ outprefix stripped
 autoimage
 rms first @CA
 trajout snapshots/snap.pdb pdb multi
@@ -28,8 +28,6 @@ run
 
 **trajout snapshots/snap.pdb pdb multi**  will output the frames as individual pdbfiles into a snapshots directory. These are the basis for the input to the rest of the mdpocket/fpocket scripts.
 
-Which you can run with 
-```cpptraj -i traj_input.txt```
 
 If you have three replicates, use below:
 ```
@@ -44,6 +42,9 @@ rms reference @CA    #Or a subset of stable residues for example :1-9,31-334@CA
 trajout snapshots/snap.pdb pdb multi
 run
 ```
+Which you can run with 
+```cpptraj -i traj_input.txt```
+
 This will create a bunch of files in the snapshots directory, but unfortunately they are named in a not so friendly format. In order to name the files something more appropriate run the following commands:
 ```
 cd snapshots
