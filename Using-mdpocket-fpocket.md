@@ -88,22 +88,18 @@ Now you are finally ready to actually run the scoring!
 The mdpout_descriptors.txt contains all of the descriptors for each snapshot.
 
 **Note** if you want the druggability_score:  
-First add fpocket in your PATH by adding below lines to ~/.bashrc:
-```
-export PYTHONPATH=$PYTHONPATH:/net/pulsar/home/koes/dkoes/build/fpocket2/bin
-alias fpocket='/net/pulsar/home/koes/dkoes/build/fpocket2/bin/fpocket'
-``` 
+
 Then use:
 ```bash
 for i in snapshots/*.pdb 
 do
- fpocket -f $i
+ /net/pulsar/home/koes/dkoes/build/fpocket2/bin/fpocket -f $i
 done
 ```
 
 This will perform a full analysis of each snapshot, identifying all the pockets in that snapshot.  To pull out the druggability score for only the pocket you are interested in, use the script:
 ```
-python /net/pulsar/home/koes/dkoes//git/scripts/extract_pockets.py pocket.pdb snapshots > druggability.txt
+python2 /net/pulsar/home/koes/dkoes//git/scripts/extract_pockets.py pocket.pdb snapshots > druggability.txt
 ```
 
 This will put descriptors for just pocket.pdb, including the druggability score, into `druggability.txt`.
