@@ -89,7 +89,7 @@ The mdpout_descriptors.txt contains all of the descriptors for each snapshot.
 
 **Note** if you want the druggability_score:  
 
-Then use:
+Use:
 ```bash
 for i in snapshots/*.pdb 
 do
