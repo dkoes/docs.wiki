@@ -71,6 +71,11 @@ This will create a variety of output files, but the one we are most interested i
 ## Step 3 -- Manually extracting pockets
 Load the _mdpout_freq_grid.dx_ file into VMD for visualization. Once loaded, use the Graphics-> Representations window to change the Drawing Method to "Isosurface" and use the slider to adjust the "Isovalue". This represents the frequency that the given point is available across your snapshots (so 0.5 means open half the time). It is generally helpful to also load in one of the snapshots so you can get some idea for where the identified pockets are on the protein.
 
+In pymol, you can load _mdpout_freq_grid.dx_ file along with one of the snapshots and use below command with different isovalues:
+```
+isosurface surf, mdpout_freq_grid <different isovalues>
+```
+
 Sadly, there is no great advice available here. You want pockets that are not too large, which also occur frequently. Once you have some isovalue which you are happy with, we can move on.
 
 Now we need to extract those specific pockets. This is done with the _extractIso.py_ script.
