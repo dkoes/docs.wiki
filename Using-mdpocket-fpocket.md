@@ -73,7 +73,7 @@ Load the _mdpout_freq_grid.dx_ file into VMD for visualization. Once loaded, use
 
 In pymol, you can load _mdpout_freq_grid.dx_ file along with one of the snapshots and use below command with different isovalues:
 ```
-isosurface surf, mdpout_freq_grid <different isovalues>
+isosurface surf, mdpout_freq_grid, <different isovalues>
 ```
 
 Sadly, there is no great advice available here. You want pockets that are not too large, which also occur frequently. Once you have some isovalue which you are happy with, we can move on.
