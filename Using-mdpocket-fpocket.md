@@ -43,7 +43,7 @@ trajout snapshots/snap.pdb pdb multi
 run
 ```
 Which you can run with 
-```cpptraj -i traj_input.txt```
+```cpptraj traj_input.txt```
 
 This will create a bunch of files in the snapshots directory, but unfortunately they are named in a not so friendly format. In order to name the files something more appropriate run the following commands:
 ```
