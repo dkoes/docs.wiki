@@ -171,6 +171,15 @@ which you can then run with
 ptrajit foo | cpptraj
 ```
 
+For a much reduced file size you can strip waters, but this requires an updated topology too (stripped.prmtop will be created):
+```
+parm foo.prmtop
+trajin foo_md3.nc 1 last 10
+autoimage
+strip :WAT outprefix stripped
+rms first @CA
+trajout stripped.dcd dcd nobox
+```
 # Running on the Cluster
 
 Full production simulations (md3) should be run on the cluster.
