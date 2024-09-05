@@ -29,19 +29,16 @@ git clone https://github.com/dkoes/md-scripts.git
 ```
 If you did this in your home directory you will be able to run prepareamber.py by typing `~/md-scripts/prepareamber.py` (the `~` is a shorthand for your home directory).
 
-You will need to install prepareamber.py's dependencies.  The most difficult are openmm and openff, which you can install with conda ([1](https://anaconda.org/conda-forge/openmm), [2](https://anaconda.org/conda-forge/openff-toolkit)) or simply link to the copy installed in `~dkoes/local`:
-```
-export PYTHONPATH=$PYTHONPATH:/net/galaxy/home/koes/dkoes/local/lib/python3.11/site-packages/
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/net/galaxy/home/koes/dkoes/local/lib
-export PATH=$PATH:/net/galaxy/home/koes/dkoes/local/bin
-```
-Install other dependencies with pip:
+You will need to install prepareamber.py's dependencies. pip is usually the most convenient:
 ```
 module load anaconda
-pip install plumbum cython xmltodict typing_extensions -U
+pip install plumbum cython xmltodict typing_extensions openmm openff-toolkit -U
 ```
 
-On the cluster, setup your amber environment with `module load amber/22`
+On the cluster, setup your amber environment with 
+```
+module load amber/22
+```
 
 ### Running the script
 
