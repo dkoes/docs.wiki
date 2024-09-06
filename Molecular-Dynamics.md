@@ -29,15 +29,19 @@ git clone https://github.com/dkoes/md-scripts.git
 ```
 If you did this in your home directory you will be able to run prepareamber.py by typing `~/md-scripts/prepareamber.py` (the `~` is a shorthand for your home directory).
 
-You will need to install prepareamber.py's dependencies. pip is usually the most convenient:
+You will need to install prepareamber.py's dependencies in a conda environment. 
 ```
 module load anaconda
-pip install plumbum cython xmltodict typing_extensions openmm openff-toolkit -U
+conda create -n "amber"
+conda activate amber
+conda install openmm openff-toolkit plumbum cython xmltodict typing_extensions
 ```
 
 On the cluster, setup your amber environment with 
 ```
-module load amber/22
+eval "$(conda shell.bash hook)"  # this is needed in a slurm script
+conda activate amber
+module load amber/24
 ```
 
 ### Running the script
