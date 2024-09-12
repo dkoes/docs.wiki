@@ -32,6 +32,7 @@ If you did this in your home directory you will be able to run prepareamber.py b
 You will need to install prepareamber.py's dependencies in a conda environment. 
 ```
 module load anaconda
+conda config --add channels conda-forge
 conda create -n "amber"
 conda activate amber
 conda install openmm openff-toolkit plumbum cython xmltodict typing_extensions
