@@ -2,6 +2,14 @@ These instructions may apply equally well to the [Linux Subsystem for Windows](h
 
 For Mac, you should use [MacPorts](https://www.macports.org/) for installing packages.
 
+## Conda
+
+If you are using an older version of conda (such as the anaconda currently loaded by default on the cluster), be sure to switch to the mamba solver in your base environment:
+```
+conda install -n base conda-libmamba-solver
+conda config --set solver libmamba
+```
+
 ## Install prerequisites 
 
 Some common packages.
