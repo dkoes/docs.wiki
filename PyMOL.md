@@ -5,6 +5,8 @@
 
 PyMOL is a commercial project built on an open source foundation.  You can download the full commercial product (the incentive version) from [pymol.org](http://pymol.org) and, for purposes of learning the software, [request a student educational license](https://pymol.org/edu/?q=educational).  However, eventually you will want to install the open source version.
 
+Conda install: `conda install conda-forge::pymol-open-source`
+
  * [Windows install](https://pymolwiki.org/index.php/Windows_Install)
  * [Linux install](https://pymolwiki.org/index.php/Linux_Install)
  * [Mac install](https://pymolwiki.org/index.php/MAC_Install)
