@@ -1,4 +1,4 @@
-**Department Documentation:** https://www.csb.pitt.edu/using-the-cluster/
+**[Department Documentation](https://docs.google.com/document/d/e/2PACX-1vRSRJag7k7sRKV9XVDT-3DY2kfxtwMpfACvUqRU7rCX4GmV7PbmtUcUceEeKzO6NXvexudCz06gLmcj/pub)** 
 
 ## Cluster Etiquette
 When running on the cluster, remember that this is a SHARED resource. As such, you don't want to be hogging the queue.
